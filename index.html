@@ -522,6 +522,19 @@ option{color:#111;background:#fff}
 .ged{-webkit-user-select:text;user-select:text;cursor:text;outline:0;border-radius:6px;overflow-wrap:anywhere}.ged:hover{box-shadow:0 1px 0 0 currentColor}.ged:focus{box-shadow:0 0 0 2px var(--acc)}
 .jt{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--iv2);margin-top:6px}.jt input{width:86px;min-height:36px;padding:4px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1)}
 @supports(padding:env(safe-area-inset-top)){.app{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}}
+.mgr{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px 32px}
+#mLeft{font-size:60px}
+.spadd{margin-top:16px;display:flex;flex-direction:column;gap:10px}.spadd label{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:600}.spadd input,.bf input{min-height:46px;padding:8px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1)}.spadd input{width:100%;max-width:260px}
+.spcats{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.spcats button{min-height:48px;padding:8px 10px;border-radius:14px;background:var(--glass);border:1px solid rgba(255,255,255,.22);font-size:14px;font-weight:500}.spcats button:hover{background:var(--glass2)}.spcats span{margin-right:6px}.spcats em{font-style:normal;color:var(--iv2);margin-left:5px}
+.splist{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.splist>span{display:inline-flex;align-items:center;font-size:14px;padding:0 2px 0 12px;border-radius:999px;background:var(--glass)}.splist button{width:36px;height:36px;font-size:17px;opacity:.7}
+#budIn{background-color:color-mix(in srgb,var(--deep) 88%,transparent)}
+.bf{display:flex;flex-direction:column;gap:12px;margin:18px 0}.bf label{display:grid;grid-template-columns:minmax(0,1fr) 12px 110px;gap:8px;align-items:center}.bf b{display:block;font-weight:600;font-size:16px}.bf small{font-size:13px;color:var(--iv2)}.bf i{font-style:normal;text-align:right}.bf input{width:100%}
+.bigd{font-size:22px;color:#fff}#budSum b{color:#fff}#budSum{font-size:16px}
+@media(max-width:800px){.mgr{grid-template-columns:minmax(0,1fr)}}
+.mhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:26px 0 12px}
+.mcats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mcats>div{padding:12px 16px;border-radius:18px;background:var(--glass)}.mcats p{display:flex;justify-content:space-between;gap:8px;font-size:15px}.mcats b{font-weight:600}.mcats small{font-size:13px;color:var(--iv2);font-weight:400}.mcats .bar{margin:8px 0 6px;height:8px}.mcats .ov .bar i{background:#ff6b6b;box-shadow:0 0 12px #ff6b6b}.mcats .ov>small{color:#ffc9c9;font-weight:600}
+#budDaily b{color:#fff}#budDaily{font-size:16px}
+@media(max-width:800px){.mcats{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -607,18 +620,20 @@ option{color:#111;background:#fff}
       <p class="out" id="dumpOut">Anything with a day goes to my week. The rest fills My 3, then Later.</p></div>
     <div class="glass card c5 tc" style="--c:var(--t5)"><div class="ttl"><svg class="i3"><use href="#i-smile"/></svg><h3>Check-in</h3><span class="chip" id="ciChip"></span></div>
       <p class="cilbl">Mood</p><div class="ci" id="moodRow"></div><p class="cilbl" style="margin-top:12px">Energy</p><div class="ci" id="enRow"></div></div>
-    <div class="glass card c5 tc" style="--c:var(--t1)"><div class="ttl"><svg class="i3"><use href="#i-drop"/></svg><h3>Water</h3><span class="chip" id="wChip"></span></div>
+    <div class="glass card c6 tc" style="--c:var(--t1)"><div class="ttl"><svg class="i3"><use href="#i-drop"/></svg><h3>Water</h3><span class="chip" id="wChip"></span></div>
       <div class="meta"><em style="font-style:normal;color:var(--iv2);font-size:14px">Goal 8 glasses</em></div>
       <div class="water"><button class="bigglass tap" id="bigGlass" aria-label="Add a glass of water"><svg viewBox="0 0 120 150" style="overflow:visible"><defs><clipPath id="gc"><path d="M14 8h92l-10 130a8 8 0 01-8 7H32a8 8 0 01-8-7z"/></clipPath><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:#fff"/><stop offset=".35" style="stop-color:color-mix(in srgb,var(--c) 45%,#fff)"/><stop offset="1" style="stop-color:var(--c)"/></linearGradient></defs><g clip-path="url(#gc)"><rect x="0" y="0" width="120" height="150" fill="rgba(255,255,255,.14)"/><g id="wfill" style="transform:translateY(150px);transition:transform .8s cubic-bezier(.16,1,.3,1)"><path id="wwave" d="M-120 6 q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 V160 H-120z" fill="url(#wg)"/><circle class="bub" cx="40" cy="60" r="3" fill="#fff" opacity=".7"/><circle class="bub" cx="72" cy="90" r="2.4" fill="#fff" opacity=".6"/><circle class="bub" cx="58" cy="40" r="2" fill="#fff" opacity=".7"/></g></g><path d="M14 8h92l-10 130a8 8 0 01-8 7H32a8 8 0 01-8-7z" fill="none" stroke="#fff" stroke-width="3" filter="url(#glowS)"/><ellipse cx="60" cy="8" rx="46" ry="4" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2"/><path d="M26 22l6 100" stroke="rgba(255,255,255,.6)" stroke-width="6" stroke-linecap="round"/></svg></button>
         <div style="flex:1"><div class="stat dot"><span id="wNum">0</span><small>of 8 glasses</small></div><p class="sub" id="wL" style="font-size:15px;margin-top:6px"></p><div class="segs" id="glasses"></div><div class="wbtns"><button class="ghost tap" id="wAdd">+ glass</button><button class="ghost tap" id="wUndo">Undo</button></div></div></div></div>
-    <div class="glass card c4 tc" style="--c:var(--t2)"><div class="ttl"><svg class="i3"><use href="#i-moon"/></svg><h3>Sleep</h3><span class="chip" id="slChip"></span></div>
+    <div class="glass card c6 tc" style="--c:var(--t2)"><div class="ttl"><svg class="i3"><use href="#i-moon"/></svg><h3>Sleep</h3><span class="chip" id="slChip"></span></div>
       <div class="meta"><em style="font-style:normal;color:var(--iv2);font-size:14px">Goal 7 h · drag the dial</em></div>
       <svg class="dial" id="dial" viewBox="0 0 300 190" aria-label="Drag to log last night's sleep"></svg>
       <div class="dialread"><div class="stat dot" id="slNum">–</div><p class="sub" id="slTx" style="margin-top:2px;font-size:15px">Drag the dial to log last night</p></div><div class="sbars" id="sbars"></div><div class="sbl" id="sbl"></div><p class="savg" id="sAvg"></p></div>
-    <div class="glass card c3 tc" style="--c:var(--t4)"><div class="ttl"><svg class="i3"><use href="#i-flame"/></svg><h3>On-budget streak</h3></div>
-      <div class="row" style="gap:10px"><svg class="flame" id="flame" viewBox="0 0 48 48"><use href="#i-flame"/></svg><div class="stat dot" style="font-size:60px"><span id="stNum">0</span><small id="stUnit">days</small></div></div>
-      <p class="sub" id="stNext" style="font-size:14px;margin-top:4px"></p><div class="segs" id="stSegs"></div><div class="mstones"><span>1d</span><span>3d</span><span>7d</span><span>14d</span><span>30d</span></div>
-      <button class="btn tap" id="postBtn" style="margin-top:14px;width:100%;justify-content:center">I stuck to my budget</button></div>
+    <div class="glass card c12 tc" style="--c:var(--t4)"><div class="ttl"><svg class="i3"><use href="#i-coin"/></svg><h3>My budget today</h3><button class="ghost tap" id="budOpen">Change my budget</button></div>
+      <div class="mgr"><div><div class="stat dot" id="mLeft"></div><p class="sub" id="mSub" style="font-size:15px;margin-top:4px"></p><div class="bar"><i id="mBar"></i></div>
+        <div class="spadd"><label>$<input id="spAmt" inputmode="decimal" placeholder="How much?" aria-label="Amount spent in dollars"></label><div class="spcats" id="spCats"></div></div><div class="splist" id="spList"></div></div>
+       <div><div class="row" style="gap:10px;flex-wrap:nowrap"><svg class="flame" id="flame" viewBox="0 0 48 48" style="width:60px;height:60px"><use href="#i-flame"/></svg><div class="stat dot" style="font-size:44px"><span id="stNum">0</span><small id="stUnit">days</small></div></div>
+        <p class="sub" id="stNext" style="font-size:14px;margin-top:4px"></p><div class="segs" id="stSegs"></div><div class="mstones"><span>1d</span><span>3d</span><span>7d</span><span>14d</span><span>30d</span></div>
+        <button class="btn tap" id="postBtn" style="margin-top:14px;width:100%;justify-content:center">I stuck to my budget</button></div></div><div class="mhead"><h3>This month</h3><p class="sub" id="mMonth" style="font-size:15px;margin:0"></p></div><div class="mcats" id="mCats"></div></div>
     <div class="glass card c12 tc" style="--c:var(--t5)"><div class="ttl"><span class="emo">🥗</span><h3>Protein, veg + fruit</h3><span class="chip" id="suppChip"></span></div>
       <div class="meta"><em style="font-style:normal;color:var(--iv2);font-size:14px" id="suppTx"></em></div>
       <div class="fgrid" id="pills"></div></div>
@@ -722,6 +737,7 @@ option{color:#111;background:#fff}
   <div class="addrow"><input id="mIn" placeholder="Type my own meal" aria-label="My own meal"><button class="btn tap" id="mSave">Save</button></div>
   <div class="kick" style="margin:16px 0 8px">Ideas</div><div class="ideas" id="ideas"></div>
   <div class="row" style="margin-top:14px;gap:8px"><button class="ghost tap" id="mSurp">🎲 Surprise me</button><button class="ghost tap" id="mClr">Clear this meal</button></div></div></div>
+<div class="sheet" id="bud" hidden><div class="glass sheetin tc" id="budIn" role="dialog" aria-modal="true" aria-labelledby="budT" style="--c:var(--t4)"></div></div>
 <div class="sheet" id="how" hidden><div class="glass sheetin tc" id="howIn" role="dialog" aria-modal="true" aria-labelledby="howT" style="--c:var(--t6)"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -785,7 +801,7 @@ try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S
 const day=()=>S.days[TODAY]||(S.days[TODAY]={water:0,sleep:null,steps:0,read:0,nophone:false,journal:false,three:null});
 const wk=()=>S.weeks[WEEK]||(S.weeks[WEEK]={gym:0,off:null,date:false,focus:null});
 const jm=g=>(S.max&&S.max[g.id])||g.jar.max;
-function ensure(){S.max=S.max||{};S.gt=S.gt||{};S.mine=S.mine||[];S.hidden=S.hidden||[];if(!S.steps)S.steps=STEPS0.map(([g,q,t])=>({id:g+q,g,q,t,d:g!=='cfa'&&!!S.ms[g+':'+q]}));if(!S.usd){S.usd=1;if(S.cnt.debt)S.cnt.debt=Math.round(S.cnt.debt*125/250)*250}S.goal=Object.assign({read:180,prot:120,vf:400},S.goal||{});S.blocks=S.blocks||{};S.rec=S.rec||[];S.recDone=S.recDone||{};S.later=S.later||[];S.meals=S.meals||{};S.groc=S.groc||{};S.txt=S.txt||{};S.diet=S.diet||'all';S.kg=S.kg||{};S.wdone=S.wdone||{}}
+function ensure(){S.cap=Object.assign({0:350,1:220,2:160,3:130,4:90,5:650},S.cap||{});S.max=S.max||{};S.gt=S.gt||{};S.mine=S.mine||[];S.hidden=S.hidden||[];if(!S.steps)S.steps=STEPS0.map(([g,q,t])=>({id:g+q,g,q,t,d:g!=='cfa'&&!!S.ms[g+':'+q]}));if(!S.usd){S.usd=1;if(S.cnt.debt)S.cnt.debt=Math.round(S.cnt.debt*125/250)*250}S.goal=Object.assign({read:180,prot:120,vf:400},S.goal||{});S.blocks=S.blocks||{};S.rec=S.rec||[];S.recDone=S.recDone||{};S.later=S.later||[];S.meals=S.meals||{};S.groc=S.groc||{};S.txt=S.txt||{};S.diet=S.diet||'all';S.kg=S.kg||{};S.wdone=S.wdone||{}}
 function seed(){ensure();if(!day().three)day().three=[{t:'',d:false},{t:'',d:false},{t:'',d:false}];
  if(!wk().focus)wk().focus=[{t:'Gym 4 times',d:false,auto:'gym'},{t:'',d:false},{t:'',d:false}];
  if(!S.mig2){S.mig2=1;[0,1,2,3].forEach(i=>delete S.ms['cfa:'+i]);const T=day().three,m='Check my CFA seat: is a test centre booked?';if(!T.some(x=>x.t===m)){const i=T.findIndex(x=>!x.t.trim());if(i>=0)T[i]={t:m,d:false};else S.later.unshift({id:Math.random().toString(36).slice(2,9),t:m,d:false})}}}
@@ -887,7 +903,36 @@ function renderSteps(){const v=day().steps,p=Math.min(1,v/10000),R=60,C=2*Math.P
  $('#stepRing').dataset.p=p;requestAnimationFrame(()=>requestAnimationFrame(()=>{const a=$('#stepArc');if(a)a.style.strokeDashoffset=C*(1-p)}));
  countUp($('#stepNum'),v);chip($('#stepChip'),p)}
 function renderRead(){const v=day().read,G=S.goal.read,p=Math.min(1,v/G),hm=m=>(m>=60?Math.floor(m/60)+' h ':'')+(m%60?m%60+' min':'');countUp($('#rdNum'),v);$('#rdGoal').textContent='Goal '+hm(G).trim()+' a day';const X=EXAMS[S.exam]||EXAMS.feb;$('#exams').innerHTML='<span>My exam:</span>'+Object.keys(EXAMS).map(k=>`<button class="ghost tap ${X===EXAMS[k]?'on':''}" data-ex2="${k}">${EXAMS[k][0]}</button>`).join('');const ed=Math.round((new Date(X[1],X[2],X[3])-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);$('#rdPace').textContent=ed>0?ed+' days to '+X[4]+' · at this pace '+Math.round(ed*G/60)+' hours of study':ed>-7?'Exam week. Good luck!':'';$('#rdBar').style.width=p*100+'%';$('#rdKnob').style.left=p*100+'%';chip($('#rdChip'),p)}
-function renderStreak(){const n=streak();countUp($('#stNum'),n);$('#stUnit').textContent=n===1?'day':'days';$('#postBtn').textContent=S.posted.includes(TODAY)?'On budget today ✓':'I stuck to my budget';
+const BF=[['inc','Money that reaches my bank','After tax. It is on my payslip.'],['rent','Rent',''],['bills','Bills and subscriptions','Phone, power, internet, insurance'],['debt','Debt payment',''],['save','Savings','']];
+const SC=[['🛒','Groceries'],['🍔','Eating out'],['🛍️','Shopping'],['🎬','Fun'],['💸','Other'],['🚕','Cab']];
+const cabDay=()=>(S.bud&&S.bud.cab)||30;
+const usd=n=>(n<0?'−$':'$')+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const DAILY=[1,2,3,4],capSum=a=>a.reduce((t,i)=>t+(+S.cap[i]||0),0);
+const budDay=()=>Math.round(capSum(DAILY)*12/365);
+const spent=d=>((d&&d.sp)||[]).filter(x=>DAILY.includes(x[0])).reduce((a,x)=>a+x[1],0);
+const monthSpent=()=>{const o=[0,0,0,0,0,0],mk=TODAY.slice(0,7);Object.keys(S.days).filter(k=>k.startsWith(mk)).forEach(k=>(S.days[k].sp||[]).forEach(x=>o[x[0]]+=x[1]));return o.map(v=>Math.round(v*100)/100)};
+function renderMoney(){const B=budDay(),d=day(),L=d.sp||[],sp=spent(d),left=B==null?0:Math.round((B-sp)*100)/100;
+ $('#mLeft').innerHTML=usd(Math.abs(left))+'<small>'+(left<0?'over today':'left today')+'</small>';
+ $('#mSub').textContent='Spent '+usd(sp)+' of my '+usd(B)+' for eating out, shopping, fun and other. Groceries and cabs only count for the month.';
+ $('#mBar').style.width=B?Math.min(100,sp/B*100)+'%':'0%';
+ $('#spCats').innerHTML=SC.map((c,i)=>`<button class="tap" data-sc="${i}"><span>${c[0]}</span>${c[1]}${i===5?`<em>${usd(cabDay())}</em>`:''}</button>`).join('');
+ $('#spList').innerHTML=L.map((x,i)=>`<span>${SC[x[0]][0]} ${SC[x[0]][1]} ${usd(x[1])}<button data-sdel="${i}" aria-label="Remove ${SC[x[0]][1]} ${usd(x[1])}">×</button></span>`).join('');
+ const ms=monthSpent(),tot=Math.round(ms.reduce((a,b)=>a+b,0)*100)/100,cap=capSum([0,1,2,3,4,5]);
+ $('#mMonth').innerHTML='All of '+now.toLocaleDateString('en-GB',{month:'long'})+': <b>'+usd(tot)+'</b> of '+usd(cap);
+ $('#mCats').innerHTML=SC.map((c,i)=>{const m=+S.cap[i]||0,l=Math.round((m-ms[i])*100)/100;return `<div class="${l<0?'ov':''}"><p><span>${c[0]} ${i===5?'Cabs':c[1]}</span><b>${usd(ms[i])} <small>of ${usd(m)}</small></b></p><div class="bar"><i style="width:${m?Math.min(100,ms[i]/m*100):ms[i]?100:0}%"></i></div><small>${l<0?usd(-l)+' over':usd(l)+' left this month'}</small></div>`}).join('');
+ const over=left<0,p=S.posted.includes(TODAY);$('#postBtn').disabled=over&&!p;$('#postBtn').style.opacity=over&&!p?.55:1;$('#postBtn').textContent=p?'On budget today ✓':over?'Over budget today':'I stuck to my budget'}
+function addSpend(c){const i=$('#spAmt');let a=Math.round(parseFloat(i.value.replace(/[^\d.]/g,''))*100)/100;if(!(a>0)){if(c===5)a=cabDay();else{toast('Type the amount first, then tap what it was for');i.focus();return}}
+ const d=day();(d.sp=d.sp||[]).push([c,a]);i.value='';const B=budDay();if(spent(d)>B&&S.posted.includes(TODAY))S.posted=S.posted.filter(x=>x!==TODAY);save();renderStreak();blip(700,.06)}
+function budSum(){const b=S.bud||{},el=$('#budSum');if(!el)return;const cap=capSum([0,1,2,3,4,5]),left=(b.inc||0)-(b.rent||0)-(b.bills||0)-(b.debt||0)-(b.save||0)-cap;
+ $('#budDaily').innerHTML=`That makes <b class="bigd">${usd(budDay())} a day</b> for eating out, shopping, fun and other, and <b>${usd(cap)}</b> a month in all with groceries and cabs.`;
+ el.innerHTML=!(b.inc>0)?'Fill in my pay to check if this budget fits.':left<0?`Short by <b>${usd(-left)}</b> a month. Something has to shrink or take longer.`:`It fits, with <b>${usd(left)}</b> a month to spare.`}
+function openBud(){const b=S.bud||{},row=(k,at,n,h,v)=>`<label><span><b>${n}</b>${h?`<small>${h}</small>`:''}</span><i>$</i><input inputmode="decimal" ${at}="${k}" value="${v||''}" placeholder="0" aria-label="${n}"></label>`;
+ $('#budIn').innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div><h3 id="budT" style="font-size:26px">My monthly budget</h3><p class="sub" style="font-size:15px">Rough starting numbers. Change any of them.</p></div><button class="pal tap" id="budX" aria-label="Close" style="font-size:24px;flex:none">×</button></div>
+ <div class="bf">${SC.map((c,i)=>row(i,'data-cap',c[0]+' '+(i===5?'Cabs':c[1]),i===5?'$30 a day, 5 days a week is about $650':'',S.cap[i])).join('')}${row('cab','data-bf','One day of cabs','What the Cab button adds',cabDay())}</div><p class="tip" id="budDaily"></p>
+ <h3 style="margin-top:24px">Does it fit my pay?</h3><p class="sub" style="font-size:15px">Optional, per month. Only saved on this device.</p><div class="bf">${BF.map(([k,n,h])=>row(k,'data-bf',n,h,b[k])).join('')}</div><p class="tip" id="budSum"></p><button class="btn tap" id="budDone" style="margin-top:14px;width:100%;justify-content:center">Use this budget</button>`;
+ $('#bud').hidden=false;$('#budIn').scrollTop=0;budSum();blip(600,.05)}
+function closeBud(){$('#bud').hidden=true;renderStreak()}
+function renderStreak(){const n=streak();countUp($('#stNum'),n);$('#stUnit').textContent=n===1?'day':'days';renderMoney();
  const M=[1,3,7,14,30],nx=M.find(m=>m>n);$('#stNext').textContent=nx?'Next medal at '+nx+(nx===1?' day':' days'):'30-day medal unlocked ✦';
  $('#stSegs').innerHTML=M.map(m=>`<i class="${n>=m?'on':''}"></i>`).join('')}
 function renderGym(){const w=wk();$('#dumbs').innerHTML=[0,1,2,3].map(i=>`<button class="tap ${i<w.gym?'on':''}" data-gy="${i}" aria-label="Gym session ${i+1}"><svg viewBox="0 0 56 40"><use href="#i-dumb"/></svg></button>`).join('');
@@ -1220,7 +1265,13 @@ $('#bkFile').addEventListener('change',async e=>{const f=e.target.files[0];e.tar
  if(!j||typeof j!=='object'||j.v!==3||typeof j.days!=='object'||!j.days){toast('That is not a planner backup');return}
  if(!confirm('Replace everything in this planner with the backup?'))return;
  S=Object.assign({v:3,days:{},weeks:{},ms:{},cnt:{},wheel:{},posted:[],sound:true,t:0},j);seed();save();applyWorld();all();toast('Backup restored ✦')});
+$('#bud').addEventListener('click',e=>{if(e.target.id==='bud')closeBud()});
+document.addEventListener('input',e=>{const D=e.target.dataset;if(!D||(D.bf==null&&D.cap==null))return;const v=parseFloat(e.target.value.replace(/[^\d.]/g,''))||0;if(D.cap!=null)S.cap[D.cap]=v;else(S.bud=S.bud||{})[D.bf]=v;save();budSum()});
 function tapV6(t,D,e){
+ if(t.id==='budOpen'){openBud();return 1}
+ if(t.id==='budX'||t.id==='budDone'){closeBud();return 1}
+ if(D.sc!=null){addSpend(+D.sc);return 1}
+ if(D.sdel!=null){day().sp.splice(+D.sdel,1);save();renderStreak();blip(330,.05);return 1}
  if(t.id==='bkSave'){backup();return 1}
  if(t.id==='bkLoad'){$('#bkFile').click();return 1}
  if(D.sd){const x=S.steps.find(y=>y.id===D.sd);if(!x)return 1;x.d=!x.d;save();const hv=location.hash.slice(1)||'home';if(hv==='chapters')renderChaps(curCh);else if(hv==='goals')renderGoals();else renderBig4();if(x.d){blip(880,.1);burst($(`.view.on [data-sd="${D.sd}"]`),18)}return 1}
@@ -1270,6 +1321,8 @@ function tapV6(t,D,e){
  if(t.id==='clearWork'){twoTap(t,"Reset today's workout (for a new take)",()=>{const d=day();d.sets={};d.wu={};const w=wd();Object.keys(w).forEach(k=>{if(w[k]===TODAY){delete w[k];wk().gym=Math.max(0,wk().gym-1)}});stopRest();save();renderWork();blip(400,.1)});return 1}
  return 0}
 document.addEventListener('keydown',e=>{const t=e.target;
+ if(e.key==='Escape'&&!$('#bud').hidden){closeBud();return}
+ if(e.key==='Enter'&&t.id==='spAmt'){e.preventDefault();t.blur();toast('Now tap what it was for');return}
  if(e.key==='Escape'&&!$('#how').hidden){closeHow();return}
  if(e.key==='Escape'&&!$('#sheet').hidden){closeSheet();return}
  if(e.key==='Enter'&&t.dataset){if(t.dataset.ni){e.preventDefault();addStep(+t.dataset.ni);return}if(t.dataset.st||t.dataset.gt||t.dataset.jt){e.preventDefault();t.blur();return}if(t.id==='ngT'){e.preventDefault();addGoal();return}}
@@ -1297,7 +1350,7 @@ function fillSample(){
   const d={water:good?8:rint(4,7),sleep:Math.round((good?rint(74,83):rint(62,74))/10*2)/2,steps:good?rint(10000,13800):rint(5200,9600),read:good?rint(12,15)*15:rint(2,10)*15,
    prot:good?rint(120,140):rint(70,115),veg:good?240:160,fruit:good?rint(160,220):80,nophone:rnd()<(good?.92:.5),journal:rnd()<(good?.88:.4),three:pick(TH).map(t=>({t,d:rnd()<.8})),mood:rint(3,5),energy:rint(2,5)};
   if(i>0&&i<=6)d.line=LINES[i];
-  if(td){Object.assign(d,{water:5,sleep:7.5,steps:6420,read:105,prot:74,veg:160,fruit:110,nophone:true,journal:false,mood:4,energy:3,
+  if(td){Object.assign(d,{sp:[[1,14.5],[5,30]],water:5,sleep:7.5,steps:6420,read:105,prot:74,veg:160,fruit:110,nophone:true,journal:false,mood:4,energy:3,
    three:[{t:'Finish the project update',d:true},{t:'CFA: 40 practice questions',d:false},{t:'Log my spending',d:false}]})}
   days[k]=d;if(i<=11||rnd()<.75)posted.push(k)}
  const m0=mon(now);
@@ -1318,7 +1371,7 @@ function fillSample(){
  SLOTS.forEach(([s])=>{const p=FOOD.map((f,i)=>Object.assign({i},f)).filter(f=>f.s===s&&f.dt==='v');for(let i=0;i<7;i++){const f=p.find(x=>!used.has(x.n))||pick(p);used.add(f.n);
   M[i+s]={n:f.n,e:f.e,tg:f.tg,ing:f.ing,ate:i<todayIdx||(i===todayIdx&&(s==='b'||s==='l'))}}});
  const got={};Object.values(M).forEach(c=>(c.ing||[]).forEach(x=>{if(rnd()<.5)got[x]=true}));
- Object.assign(S,{days,posted,weeks,wdone,kg,rec,recDone,blocks,later,meals,groc:{[W]:{got,extra:['coffee beans']}},diet:'all',unit:'kg',
+ Object.assign(S,{days,posted,weeks,wdone,kg,rec,recDone,blocks,later,meals,groc:{[W]:{got,extra:['coffee beans']}},diet:'all',unit:'kg',bud:{inc:5000,rent:1500,bills:300,debt:600,save:400,cab:30},
   wheel:{career:7,study:5,money:4,indep:3,body:6,routine:6,people:8,travel:4},steps:STEPS0.map(([g,q,t])=>({id:g+q,g,q,t,d:q===0&&['career','car','stock'].includes(g)})),usd:1,cnt:{save:2500,debt:3750,travel:1},dump:'',sample:true,sampleOffered:true,_real:real});
  seed();save();all();toast('Sample data on ✦ tap "Clear sample data" when you are ready to start')}
 function clearSample(){if(!S._real)return;const wv=S.wv,snd=S.sound,txt=S.txt;let r={};try{r=JSON.parse(S._real)}catch(e){}
